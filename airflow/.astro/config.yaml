@@ -1,0 +1,7 @@
+project:
+  name: airflow
+
+mounts:
+  - source: ../backend/static/images
+    target: /usr/local/airflow/backend/static/images
+    type: bind

@@ -1,0 +1,272 @@
+[
+  {
+    "test": "ML Model Integration",
+    "success": false,
+    "message": "ML model error: Can't get attribute '_RemainderColsList' on <module 'sklearn.compose._column_transformer' from 'c:\\\\Users\\\\LENOVO\\\\Downloads\\\\assistant_nutritionnelML\\\\assistant_nutritionnelA\\\\assistant_nutritionnelAI\\\\backend\\\\venv\\\\Lib\\\\site-packages\\\\sklearn\\\\compose\\\\_column_transformer.py'>",
+    "details": "Can't get attribute '_RemainderColsList' on <module 'sklearn.compose._column_transformer' from 'c:\\\\Users\\\\LENOVO\\\\Downloads\\\\assistant_nutritionnelML\\\\assistant_nutritionnelA\\\\assistant_nutritionnelAI\\\\backend\\\\venv\\\\Lib\\\\site-packages\\\\sklearn\\\\compose\\\\_column_transformer.py'>"
+  },
+  {
+    "test": "Rule hydration Test 1",
+    "success": true,
+    "message": "hydration rule triggered correctly",
+    "details": null
+  },
+  {
+    "test": "Rule sleep Test 1",
+    "success": true,
+    "message": "sleep rule correctly not triggered",
+    "details": null
+  },
+  {
+    "test": "Rule sugar Test 1",
+    "success": true,
+    "message": "sugar rule correctly not triggered",
+    "details": null
+  },
+  {
+    "test": "Rule sport Test 1",
+    "success": true,
+    "message": "sport rule correctly not triggered",
+    "details": null
+  },
+  {
+    "test": "Rule stress Test 1",
+    "success": true,
+    "message": "stress rule correctly not triggered",
+    "details": null
+  },
+  {
+    "test": "Protein Rule Test 1",
+    "success": true,
+    "message": "Protein recommendation present",
+    "details": null
+  },
+  {
+    "test": "Rule hydration Test 2",
+    "success": true,
+    "message": "hydration rule correctly not triggered",
+    "details": null
+  },
+  {
+    "test": "Rule sleep Test 2",
+    "success": true,
+    "message": "sleep rule triggered correctly",
+    "details": null
+  },
+  {
+    "test": "Rule sugar Test 2",
+    "success": true,
+    "message": "sugar rule correctly not triggered",
+    "details": null
+  },
+  {
+    "test": "Rule sport Test 2",
+    "success": true,
+    "message": "sport rule correctly not triggered",
+    "details": null
+  },
+  {
+    "test": "Rule stress Test 2",
+    "success": true,
+    "message": "stress rule correctly not triggered",
+    "details": null
+  },
+  {
+    "test": "Protein Rule Test 2",
+    "success": true,
+    "message": "Protein recommendation present",
+    "details": null
+  },
+  {
+    "test": "Rule hydration Test 3",
+    "success": true,
+    "message": "hydration rule correctly not triggered",
+    "details": null
+  },
+  {
+    "test": "Rule sleep Test 3",
+    "success": true,
+    "message": "sleep rule correctly not triggered",
+    "details": null
+  },
+  {
+    "test": "Rule sugar Test 3",
+    "success": true,
+    "message": "sugar rule triggered correctly",
+    "details": null
+  },
+  {
+    "test": "Rule sport Test 3",
+    "success": true,
+    "message": "sport rule correctly not triggered",
+    "details": null
+  },
+  {
+    "test": "Rule stress Test 3",
+    "success": true,
+    "message": "stress rule correctly not triggered",
+    "details": null
+  },
+  {
+    "test": "Protein Rule Test 3",
+    "success": true,
+    "message": "Protein recommendation present",
+    "details": null
+  },
+  {
+    "test": "Rule hydration Test 4",
+    "success": true,
+    "message": "hydration rule correctly not triggered",
+    "details": null
+  },
+  {
+    "test": "Rule sleep Test 4",
+    "success": true,
+    "message": "sleep rule correctly not triggered",
+    "details": null
+  },
+  {
+    "test": "Rule sugar Test 4",
+    "success": true,
+    "message": "sugar rule correctly not triggered",
+    "details": null
+  },
+  {
+    "test": "Rule sport Test 4",
+    "success": true,
+    "message": "sport rule triggered correctly",
+    "details": null
+  },
+  {
+    "test": "Rule stress Test 4",
+    "success": true,
+    "message": "stress rule correctly not triggered",
+    "details": null
+  },
+  {
+    "test": "Protein Rule Test 4",
+    "success": true,
+    "message": "Protein recommendation present",
+    "details": null
+  },
+  {
+    "test": "Rule hydration Test 5",
+    "success": true,
+    "message": "hydration rule correctly not triggered",
+    "details": null
+  },
+  {
+    "test": "Rule sleep Test 5",
+    "success": true,
+    "message": "sleep rule correctly not triggered",
+    "details": null
+  },
+  {
+    "test": "Rule sugar Test 5",
+    "success": true,
+    "message": "sugar rule correctly not triggered",
+    "details": null
+  },
+  {
+    "test": "Rule sport Test 5",
+    "success": true,
+    "message": "sport rule correctly not triggered",
+    "details": null
+  },
+  {
+    "test": "Rule stress Test 5",
+    "success": true,
+    "message": "stress rule triggered correctly",
+    "details": null
+  },
+  {
+    "test": "Protein Rule Test 5",
+    "success": true,
+    "message": "Protein recommendation present",
+    "details": null
+  },
+  {
+    "test": "Database Tables",
+    "success": true,
+    "message": "All required tables present",
+    "details": null
+  },
+  {
+    "test": "Database Schema",
+    "success": true,
+    "message": "Profile table schema correct",
+    "details": null
+  },
+  {
+    "test": "Route /docs",
+    "success": true,
+    "message": "API Documentation accessible",
+    "details": null
+  },
+  {
+    "test": "Route /auth/register",
+    "success": true,
+    "message": "User Registration accessible",
+    "details": null
+  },
+  {
+    "test": "Route /auth/login",
+    "success": true,
+    "message": "User Login accessible",
+    "details": null
+  },
+  {
+    "test": "Route /users/me",
+    "success": false,
+    "message": "Expected 401 for protected route, got 403",
+    "details": null
+  },
+  {
+    "test": "Route /profiles/me",
+    "success": false,
+    "message": "Expected 401 for protected route, got 403",
+    "details": null
+  },
+  {
+    "test": "Route /tdee/calc",
+    "success": false,
+    "message": "Expected 401 for protected route, got 403",
+    "details": null
+  },
+  {
+    "test": "Route /recommendation/generate_plan",
+    "success": false,
+    "message": "Expected 401 for protected route, got 403",
+    "details": null
+  },
+  {
+    "test": "Route /recipes/search",
+    "success": false,
+    "message": "Expected 401 for protected route, got 422",
+    "details": null
+  },
+  {
+    "test": "Route /history/",
+    "success": false,
+    "message": "Expected 401 for protected route, got 403",
+    "details": null
+  },
+  {
+    "test": "Route /feedback/",
+    "success": false,
+    "message": "Expected 401 for protected route, got 403",
+    "details": null
+  },
+  {
+    "test": "E2E Register",
+    "success": true,
+    "message": "User already exists, proceeding with login",
+    "details": null
+  },
+  {
+    "test": "E2E Login",
+    "success": false,
+    "message": "Login failed: 401 - {'detail': 'Identifiants invalides'}",
+    "details": null
+  }
+]

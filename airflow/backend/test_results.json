@@ -1,0 +1,212 @@
+[
+  {
+    "endpoint": "/auth/register",
+    "method": "POST",
+    "expected_status": 400,
+    "actual_status": 201,
+    "success": false,
+    "description": "Inscription utilisateur (déjà existant)",
+    "response_data": {
+      "message": "Inscription réussie",
+      "user_id": 5,
+      "email": "test@example.com"
+    },
+    "error": null
+  },
+  {
+    "endpoint": "/auth/login",
+    "method": "POST",
+    "expected_status": 200,
+    "actual_status": 200,
+    "success": true,
+    "description": "Connexion utilisateur",
+    "response_data": {
+      "access_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0QGV4YW1wbGUuY29tIiwidXNlcl9pZCI6NSwiZXhwIjoxNzY1ODk3OTgxLCJ0eXBlIjoiYWNjZXNzIn0.JNqP3kGZBPISEKuvhihw5YV6WGAMzvPt8J0jRbLEJg4",
+      "refresh_token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJ0ZXN0QGV4YW1wbGUuY29tIiwidXNlcl9pZCI6NSwiZXhwIjoxNzY4NDg4MTgxLCJ0eXBlIjoicmVmcmVzaCJ9.ZSSbj12pWLg_zzKR057z_RXaOW7WyQcrWGKJFeIPVJY",
+      "token_type": "bearer"
+    },
+    "error": null
+  },
+  {
+    "endpoint": "/auth/login",
+    "method": "POST",
+    "expected_status": 401,
+    "actual_status": 401,
+    "success": true,
+    "description": "Connexion avec mauvais mot de passe",
+    "response_data": {
+      "detail": "Identifiants invalides"
+    },
+    "error": null
+  },
+  {
+    "endpoint": "/users/me",
+    "method": "GET",
+    "expected_status": 200,
+    "actual_status": 200,
+    "success": true,
+    "description": "Récupération profil utilisateur",
+    "response_data": {
+      "email": "test@example.com",
+      "is_active": true,
+      "id": 5
+    },
+    "error": null
+  },
+  {
+    "endpoint": "/profiles/me",
+    "method": "GET",
+    "expected_status": 200,
+    "actual_status": 200,
+    "success": true,
+    "description": "Récupération profil",
+    "response_data": {
+      "age": 25,
+      "gender": "male",
+      "weight": 70.0,
+      "height": 175.0,
+      "activity_level": "sedentary",
+      "goal": "maintenance",
+      "allergies": "",
+      "dietary_restrictions": "",
+      "id": 5,
+      "user_id": 5,
+      "predicted_tdee": null
+    },
+    "error": null
+  },
+  {
+    "endpoint": "/profiles/me",
+    "method": "PUT",
+    "expected_status": 200,
+    "actual_status": 200,
+    "success": true,
+    "description": "Création profil utilisateur",
+    "response_data": {
+      "age": 30,
+      "gender": "male",
+      "weight": 70.0,
+      "height": 175.0,
+      "activity_level": "moderate",
+      "goal": "maintenance",
+      "allergies": null,
+      "dietary_restrictions": null,
+      "id": 5,
+      "user_id": 5,
+      "predicted_tdee": null
+    },
+    "error": null
+  },
+  {
+    "endpoint": "/profiles/me",
+    "method": "GET",
+    "expected_status": 200,
+    "actual_status": 200,
+    "success": true,
+    "description": "Récupération profil (existant)",
+    "response_data": {
+      "age": 30,
+      "gender": "male",
+      "weight": 70.0,
+      "height": 175.0,
+      "activity_level": "moderate",
+      "goal": "maintenance",
+      "allergies": null,
+      "dietary_restrictions": null,
+      "id": 5,
+      "user_id": 5,
+      "predicted_tdee": null
+    },
+    "error": null
+  },
+  {
+    "endpoint": "/tdee/predict",
+    "method": "POST",
+    "expected_status": 200,
+    "actual_status": 405,
+    "success": false,
+    "description": "Calcul TDEE avec IA",
+    "response_data": {
+      "detail": "Method Not Allowed"
+    },
+    "error": null
+  },
+  {
+    "endpoint": "/meal_plan/generate",
+    "method": "POST",
+    "expected_status": 200,
+    "actual_status": 400,
+    "success": false,
+    "description": "Génération plan alimentaire IA",
+    "response_data": {
+      "detail": "TDEE non calculé. Veuillez d'abord calculer votre TDEE."
+    },
+    "error": null
+  },
+  {
+    "endpoint": "/recipes?limit=5",
+    "method": "GET",
+    "expected_status": 200,
+    "actual_status": 200,
+    "success": true,
+    "description": "Récupération liste recettes",
+    "response_data": {
+      "error": "API route not found"
+    },
+    "error": null
+  },
+  {
+    "endpoint": "/recipes/1",
+    "method": "GET",
+    "expected_status": 200,
+    "actual_status": null,
+    "success": false,
+    "description": "Récupération recette spécifique",
+    "response_data": null,
+    "error": "Expecting value: line 1 column 1 (char 0)"
+  },
+  {
+    "endpoint": "/recipes?query=poulet&limit=3",
+    "method": "GET",
+    "expected_status": 200,
+    "actual_status": null,
+    "success": false,
+    "description": "Recherche recettes par mot-clé",
+    "response_data": null,
+    "error": "('Connection aborted.', ConnectionResetError(10054, 'Une connexion existante a dû être fermée par l’hôte distant', None, 10054, None))"
+  },
+  {
+    "endpoint": "/medical/records",
+    "method": "GET",
+    "expected_status": 200,
+    "actual_status": 200,
+    "success": true,
+    "description": "Récupération données médicales (liste vide)",
+    "response_data": [],
+    "error": null
+  },
+  {
+    "endpoint": "/history/",
+    "method": "GET",
+    "expected_status": 200,
+    "actual_status": 200,
+    "success": true,
+    "description": "Récupération historique",
+    "response_data": [],
+    "error": null
+  },
+  {
+    "endpoint": "/shopping-list/",
+    "method": "GET",
+    "expected_status": 200,
+    "actual_status": 200,
+    "success": true,
+    "description": "Récupération liste de courses",
+    "response_data": {
+      "items": [],
+      "total_cost": 0,
+      "total_items": 0
+    },
+    "error": null
+  }
+]

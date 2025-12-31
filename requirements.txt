@@ -1,0 +1,5 @@
+# Dépendances des DAGs
+apache-airflow-providers-postgres
+numpy
+requests
+astro-run-dag

@@ -1,0 +1,161 @@
+version: '3.8'
+
+services:
+  # Backend FastAPI
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ../Dockerfile
+    container_name: nutrition_backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://postgres:password@db:5432/nutrition_db
+      - SECRET_KEY=${SECRET_KEY:-your-secret-key-change-in-production}
+      - ALGORITHM=HS256
+      - ACCESS_TOKEN_EXPIRE_MINUTES=30
+      - EDAMAM_APP_ID=${EDAMAM_APP_ID}
+      - EDAMAM_APP_KEY=${EDAMAM_APP_KEY}
+      - DEBUG=True
+    volumes:
+      - ./backend:/app
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+    networks:
+      - nutrition_network
+    depends_on:
+      - db
+
+  # Frontend React
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: nutrition_frontend
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    command: npm run dev
+    networks:
+      - nutrition_network
+    depends_on:
+      - backend
+
+  # Base de données PostgreSQL
+  db:
+    image: postgres:15
+    container_name: nutrition_db
+    environment:
+      - POSTGRES_DB=nutrition_db
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=password
+    ports:
+      - "1235:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - nutrition_network
+
+  # Airflow/Astro (optionnel - pour MLOps)
+  airflow-webserver:
+    build:
+      context: ./airflow
+      dockerfile: Dockerfile
+    container_name: nutrition_airflow_webserver
+    ports:
+      - "8080:8080"
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://postgres:password@db:5432/nutrition_db
+      - AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION=true
+      - AIRFLOW__CORE__LOAD_EXAMPLES=false
+      - AIRFLOW_CONN_NUTRITION_POSTGRES=postgresql://postgres:password@db:5432/nutrition_db
+      - EDAMAM_APP_ID=${EDAMAM_APP_ID}
+      - EDAMAM_APP_KEY=${EDAMAM_APP_KEY}
+      - SLACK_WEBHOOK_TOKEN=${SLACK_WEBHOOK_TOKEN}
+      - ALERT_EMAILS=${ALERT_EMAILS}
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./airflow/logs:/opt/airflow/logs
+      - ./airflow/plugins:/opt/airflow/plugins
+      - ./airflow/include:/opt/airflow/include
+      - ./backend:/opt/airflow/backend
+    command: webserver
+    networks:
+      - nutrition_network
+    depends_on:
+      - airflow-init
+
+  airflow-scheduler:
+    build:
+      context: ./airflow
+      dockerfile: Dockerfile
+    container_name: nutrition_airflow_scheduler
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://postgres:password@db:5432/nutrition_db
+      - AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION=true
+      - AIRFLOW__CORE__LOAD_EXAMPLES=false
+      - AIRFLOW_CONN_NUTRITION_POSTGRES=postgresql://postgres:password@db:5432/nutrition_db
+      - EDAMAM_APP_ID=${EDAMAM_APP_ID}
+      - EDAMAM_APP_KEY=${EDAMAM_APP_KEY}
+      - SLACK_WEBHOOK_TOKEN=${SLACK_WEBHOOK_TOKEN}
+      - ALERT_EMAILS=${ALERT_EMAILS}
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./airflow/logs:/opt/airflow/logs
+      - ./airflow/plugins:/opt/airflow/plugins
+      - ./airflow/include:/opt/airflow/include
+      - ./backend:/opt/airflow/backend
+    command: scheduler
+    networks:
+      - nutrition_network
+    depends_on:
+      - airflow-init
+
+  airflow-init:
+    build:
+      context: ./airflow
+      dockerfile: Dockerfile
+    container_name: nutrition_airflow_init
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://postgres:password@db:5432/nutrition_db
+      - _AIRFLOW_DB_UPGRADE=true
+      - _AIRFLOW_WWW_USER_CREATE=true
+      - _AIRFLOW_WWW_USER_USERNAME=admin
+      - _AIRFLOW_WWW_USER_PASSWORD=admin
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./airflow/logs:/opt/airflow/logs
+    entrypoint: /bin/bash
+    command:
+      - -c
+      - |
+        function init() {
+          airflow db migrate
+          airflow users create \
+            --username admin \
+            --firstname Admin \
+            --lastname User \
+            --role Admin \
+            --email admin@example.com \
+            --password admin
+        }
+        init
+    networks:
+      - nutrition_network
+    depends_on:
+      - db
+
+networks:
+  nutrition_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  airflow_db:
+
